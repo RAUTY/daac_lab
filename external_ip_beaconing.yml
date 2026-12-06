@@ -1,0 +1,10 @@
+id: DET-002
+name: High Outbound connections to External IP
+author: Abhinav Rautela
+severity: medium
+mitre_attack:
+  - T1071
+search: |
+  index="botsv3" sourcetype="stream:ip"
+  | where NOT (cidrmatch("10.0.0.0/8", dest_ip) OR cidrmatch("172.16.0.0/12", dest_ip) OR cidrmatch("192.168.0.0/16", dest_ip))
+  | stats count AS conns , sum(bytes_out) AS total_bytes_out by dest_ip
