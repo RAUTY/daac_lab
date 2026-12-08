@@ -1,0 +1,4 @@
+id: DET-999
+name: Broken Test Rule
+severity: super_critical
+search: "sourcetype=stream:ip | stats count by dest_ip"
